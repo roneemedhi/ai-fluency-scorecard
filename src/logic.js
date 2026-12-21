@@ -1,0 +1,103 @@
+export const CONFIG={
+ "name": "AI Fluency Scorecard",
+ "repo": "ai-fluency-scorecard",
+ "tag": "Measure team AI fluency before training spend",
+ "live": "https://aifluency.productbyronee.me/",
+ "fields": [
+  {
+   "k": "terms",
+   "l": "Terms understood",
+   "t": "range",
+   "mn": 0,
+   "mx": 100,
+   "st": 5,
+   "d": 55,
+   "u": 50,
+   "o": []
+  },
+  {
+   "k": "tools",
+   "l": "Tool confidence",
+   "t": "range",
+   "mn": 0,
+   "mx": 100,
+   "st": 5,
+   "d": 60,
+   "u": 50,
+   "o": []
+  },
+  {
+   "k": "prompting",
+   "l": "Prompting skill",
+   "t": "range",
+   "mn": 0,
+   "mx": 100,
+   "st": 5,
+   "d": 50,
+   "u": 50,
+   "o": []
+  },
+  {
+   "k": "risk",
+   "l": "Risk awareness",
+   "t": "range",
+   "mn": 0,
+   "mx": 100,
+   "st": 5,
+   "d": 45,
+   "u": 50,
+   "o": []
+  },
+  {
+   "k": "team",
+   "l": "Team size",
+   "t": "number",
+   "mn": 1,
+   "mx": 500,
+   "st": 1,
+   "d": 25,
+   "u": "",
+   "o": []
+  },
+  {
+   "k": "role",
+   "l": "Main role",
+   "t": "select",
+   "mn": 0,
+   "mx": 100,
+   "st": 1,
+   "d": "product",
+   "u": "",
+   "o": [
+    "product",
+    "engineering",
+    "operations",
+    "leadership",
+    "support"
+   ]
+  }
+ ],
+ "defaults": {
+  "terms": 55,
+  "tools": 60,
+  "prompting": 50,
+  "risk": 45,
+  "team": 25,
+  "role": "product"
+ },
+ "chips": [
+  "AI fluency",
+  "AI literacy",
+  "prompt engineering",
+  "hallucination",
+  "responsible AI",
+  "change management"
+ ]
+}
+export function clamp(x,lo,hi){return Math.min(hi,Math.max(lo,x))}
+export function compute(v){
+const score=Math.round(v.terms*.3+v.tools*.25+v.prompting*.25+v.risk*.2);const dims=[['Terms',v.terms],['Tools',v.tools],['Prompting',v.prompting],['Risk',v.risk]];
+const rows=dims.map(d=>[d[0],d[1]+'/100',d[1]<50?'Train first':d[1]<75?'Coach':'Champion',v.role+' path']);
+const recs=['Train risk awareness before scaling tool access.','Pair champions with beginners on real workflows.','Re-measure in 30 days, fluency is a habit metric.'];
+return {score,verdict:score>=75?'Fluent team':score>=55?'Developing fluency':'Foundations needed',kpis:[['Team',v.team],['Champions est.',Math.round(v.team*score/200)],['Path',v.role]],series:dims,rows,recs}
+}
