@@ -1,11 +1,11 @@
 {
  "name": "ai-fluency-scorecard",
- "version": "1.0.0",
+ "version": "1.1.0",
  "private": false,
  "type": "module",
  "description": "Measure team AI fluency before training spend",
  "scripts": {
-  "test": "node --test tests/logic.test.mjs",
+  "test": "node --test tests/*.test.mjs",
   "start": "python3 -m http.server 8000"
  },
  "license": "MIT"
