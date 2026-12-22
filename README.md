@@ -36,5 +36,5 @@ https://productbyronee.me
 MIT
 
 
-## Design, v1.2.0
-Unique heatmap archetype with a live interactive stage (Team fluency heatmap), distinct navigation, hero, dashboard composition, chart style and motion. Free, on-device, no payments.
+## Design, v2.0.0
+Bespoke design system: HR analytics pastel matrix, navy bar, heatmap first, summary rail. Anti-slop art direction, distinct first-viewport silhouette and page architecture, purposeful motion with reduced-motion support, dark/light, English/Hindi/Spanish.

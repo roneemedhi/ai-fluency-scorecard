@@ -1,5 +1,5 @@
 
-/* v1.2.0 archetype stage + unique layout */
+/* stage components (functional, shared) */
 .stage{margin:8px 0 4px;scroll-margin-top:120px}
 #dashboard,#atlas,#about{scroll-margin-top:110px}
 .stage-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:12px}
@@ -113,11 +113,35 @@
 .gauge b{position:relative;display:flex;height:100%;align-items:center;justify-content:center}
 @media(max-width:760px){.mission{grid-template-columns:1fr}.lane{grid-template-columns:64px 1fr}.perm-grid{grid-template-columns:minmax(92px,1.4fr) repeat(4,.7fr)}.stage-body{padding:14px}}
 @media(prefers-reduced-motion:reduce){.ticker span,.cursor,.token{animation:none!important}.plane,.gauge i{transition:none!important}}
-/* heatmap layout variant */
-:root{--radius:12px}
-body{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
-.card{border-radius:12px}
-header{background:var(--ink);color:var(--bg);border-bottom:4px solid var(--accent)}.navlinks a{color:color-mix(in srgb,var(--bg) 75%,transparent)}.navlinks a:hover{color:var(--bg)}header .muted{color:color-mix(in srgb,var(--bg) 75%,transparent)}
-@media(min-width:901px){#dashboard>*:nth-child(1){grid-column:span 12}#dashboard>*:nth-child(1) #fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 22px}#dashboard>*:nth-child(2){grid-column:span 12}}
-.bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 45%,#fff),var(--accent))}
-.termgrid{grid-template-columns:1fr 1fr}.term{border-radius:0;border-left:4px solid var(--accent);min-height:60px}@media(max-width:700px){.termgrid{grid-template-columns:1fr}}
+
+/* v2.0.0 bespoke design system (anti-slop: silhouette first) */
+body{font-family:var(--v2font)}
+.heroart{animation:none}.score{animation:none}.card,.term{animation:none}
+.btn.primary{background-image:none}.btn.primary:hover{animation:none}
+.stage{scroll-margin-top:96px}#dashboard,#atlas,#about{scroll-margin-top:96px}
+.v2-banner{font-family:var(--v2font)}
+@media(max-width:760px){.hero{padding-top:26px}.stage-body{padding:14px}h1{font-size:clamp(2rem,10vw,3rem)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v2 design system: ai-fluency-scorecard */
+:root{--bg:#eef3fb;--ink:#16324f;--accent:#2e7d6b;--accent-ink:#ffffff;--surface:#ffffff;--card:#f8fbff;--muted:#5c7186;--line:#cfdeee;--v2font:'Segoe UI',system-ui,-apple-system,sans-serif}
+[data-theme=dark]{--bg:#0d1a29;--ink:#e4f0fb;--accent:#4cc9a8;--accent-ink:#04241b;--surface:#16283d;--card:#122236;--muted:#a9c2d9;--line:#2a425e}
+
+body{background:linear-gradient(180deg,#dbe9f8 0,#eef3fb 340px)}
+header{background:#16324f;color:#fff;border:0}header .navlinks a{color:#cfe2f2}header .muted{color:#cfe2f2}.brand b{background:#4cc9a8;color:#04241b;border-radius:8px}
+main.wrap{max-width:1280px}.v2-banner{letter-spacing:.24em;font-size:.72rem;font-weight:800;color:var(--accent);padding:20px 0 4px}
+.stage-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}.stage-body{border-radius:18px;border-top:8px solid var(--accent);box-shadow:0 18px 44px rgba(22,50,79,.13)}
+.heat{min-height:74px;border-radius:12px;font-size:1.15rem}
+#dashboard .span4{grid-column:span 8;order:2}#dashboard .span8{grid-column:span 4;order:1}#dashboard .span12{order:3}
+.card{border-radius:18px;box-shadow:0 10px 30px rgba(22,50,79,.08)}
+.hero{display:block;padding:30px 0}.hero h1{font-size:clamp(2rem,4vw,3.2rem)}.heroart{display:none}
+.btn{border-radius:10px}.chip{background:#e2f2ec;border-color:#bfe3d8}
+.term{border-radius:12px;border-left:6px solid #9fc7e8}.termgrid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.kpis{grid-template-columns:1fr}.kpi{border-radius:14px;background:#eaf4f0}
+
+/* v2 QA fixes */
+.v2-banner{overflow-wrap:anywhere}
+@media(max-width:900px){.hero{grid-template-columns:1fr!important}.heroart{min-height:220px}}
+@media(max-width:480px){.brand{letter-spacing:.02em}.v2-banner{letter-spacing:.14em}header .wrap{padding:0 12px}}
+
+@media(max-width:900px){#dashboard .span4,#dashboard .span8,#dashboard .span12{grid-column:span 12!important}}

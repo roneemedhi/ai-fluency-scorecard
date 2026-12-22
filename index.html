@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#EAF2FF"><link rel="stylesheet" href="src/styles.css"><link rel="stylesheet" href="src/archetype.css">
 <script src="https://auth.productbyronee.me/admin-check.js" defer></script>
 </head>
-<body class="arch-heatmap">
+<body class="arch-heatmap" v2-ai-fluency-scorecard">
 <a class="skip-link" href="#dashboard">Skip to dashboard</a>
 <div id="offline-banner" class="offline-banner" role="status" hidden>You are offline. The dashboard keeps working with your on-device data.</div>
 <div id="app-error" class="app-error" role="alert" hidden></div>
@@ -26,14 +26,7 @@
 <span class="badge" id="admin-badge" hidden>Admin</span>
 </div></div></header>
 <main class="wrap">
-<section class="hero">
-<div><p class="eyebrow">Free AI dashboard · No sign-up · On-device</p>
-<h1>Measure team AI fluency before training spend</h1><p class="lede">Training is bought blind, fluency varies wildly by role. Diagnostic score, role-based learning path, manager dashboard.</p>
-<p class="muted">For Team leaders and L&D. Inputs: Terms understood, Tool confidence, Prompting skill, Risk awareness, Team size, Main role.</p>
-<div class="actions"><a class="btn primary" href="#dashboard">Open dashboard</a><a class="btn" href="#atlas">Explore 710 AI terms</a></div>
-<div id="chips" aria-label="Contextual AI concepts" style="margin-top:14px"></div></div>
-<div class="heroart" aria-hidden="true"><canvas id="hero-canvas"></canvas><div class="score"><span data-i18n="verdict">Verdict</span><b id="score">–</b><span id="verdict">Loading</span></div></div>
-</section>
+<div class="v2-banner" aria-hidden="true">PEOPLE ANALYTICS · TEAM VIEW</div>
 <section class="stage" aria-label="Team fluency heatmap"><div class="stage-head"><h2>Team fluency heatmap</h2><p class="muted">Every cell is a team by skill score. Select a row to see the training move.</p></div><div class="stage-body" id="stage-body"><p class="muted">Loading interactive stage…</p></div></section>
 <section id="dashboard" class="grid" aria-label="Dashboard">
 <div class="card span4"><h2>Your inputs</h2><div id="fields"></div>
@@ -46,6 +39,8 @@
 <a class="btn" href="https://productbyronee.me" rel="noopener">Premium help, enquiry only</a></div></div>
 <div class="card span12"><h2>Detail table</h2><div style="overflow-x:auto"><table><thead><tr><th>Item</th><th>Value</th><th>Status</th><th>Next step</th></tr></thead><tbody id="rows"></tbody></table></div></div>
 </section>
+<section id="about" class="grid"><div class="card span6"><h2>Who it helps</h2><p>Team leaders and L&D. Training is bought blind, fluency varies wildly by role.</p><p class="muted">Competitors and alternatives: L&D platforms, AI courses. Gap this fills: Diagnostic before spend, manager view included.</p></div>
+<div class="card span6"><h2>Honest limits</h2><p>Free planning tool, not professional advice. Scores are decision aids from your inputs, verify important decisions with real data, evals and qualified experts. No payments in this app, premium help is enquiry-only.</p></div></section>
 <section id="atlas" class="card" aria-label="AI Concept Atlas">
 <h2 data-i18n="atlas">AI Concept Atlas</h2>
 <p class="muted">Every AI term from the sprint taxonomy, searchable in this app. Plain-English definition, why it matters, example, risk and related terms for each entry. Coverage counter below is live.</p>
@@ -54,8 +49,14 @@
 <button class="btn" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next</button></div>
 <p id="atlas-count" class="muted" role="status"></p><div class="termgrid" id="terms"></div>
 </section>
-<section id="about" class="grid"><div class="card span6"><h2>Who it helps</h2><p>Team leaders and L&D. Training is bought blind, fluency varies wildly by role.</p><p class="muted">Competitors and alternatives: L&D platforms, AI courses. Gap this fills: Diagnostic before spend, manager view included.</p></div>
-<div class="card span6"><h2>Honest limits</h2><p>Free planning tool, not professional advice. Scores are decision aids from your inputs, verify important decisions with real data, evals and qualified experts. No payments in this app, premium help is enquiry-only.</p></div></section>
+<section class="hero">
+<div><p class="eyebrow">Free AI dashboard · No sign-up · On-device</p>
+<h1>Measure team AI fluency before training spend</h1><p class="lede">Training is bought blind, fluency varies wildly by role. Diagnostic score, role-based learning path, manager dashboard.</p>
+<p class="muted">For Team leaders and L&D. Inputs: Terms understood, Tool confidence, Prompting skill, Risk awareness, Team size, Main role.</p>
+<div class="actions"><a class="btn primary" href="#dashboard">Open dashboard</a><a class="btn" href="#atlas">Explore 710 AI terms</a></div>
+<div id="chips" aria-label="Contextual AI concepts" style="margin-top:14px"></div></div>
+<div class="heroart" aria-hidden="true"><canvas id="hero-canvas"></canvas><div class="score"><span data-i18n="verdict">Verdict</span><b id="score">–</b><span id="verdict">Loading</span></div></div>
+</section>
 </main>
 <dialog id="concept" aria-label="Concept detail"><div id="concept-body"></div>
 <form method="dialog"><button class="btn primary" style="margin-top:16px">Close</button></form></dialog>
