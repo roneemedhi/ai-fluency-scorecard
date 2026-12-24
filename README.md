@@ -2,8 +2,8 @@
 
 Measure team AI fluency before training spend.
 
-## Live Production App
-https://aifluency.productbyronee.me/
+🚀 **Live Interactive Demo:** [Launch App](https://aifluency.productbyronee.me)  
+🌐 **Full Executive Portfolio:** [productbyronee.me](https://productbyronee.me)
 
 ## Who it helps
 Team leaders and L&D. Training is bought blind, fluency varies wildly by role.
