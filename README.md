@@ -7,6 +7,8 @@ Measure team AI fluency and prioritise training where capability gaps create the
 
 ![AI Fluency Scorecard dashboard with team fluency score and capability gaps](docs/preview-desktop.jpg)
 
+![Phone preview](docs/preview-phone.jpg)
+
 ## Overview
 
 Measure team AI fluency and prioritise training where capability gaps create the most risk, before training spend.
